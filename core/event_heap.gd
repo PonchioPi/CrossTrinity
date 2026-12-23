@@ -68,8 +68,14 @@ func _swap(i:int, j:int) -> void:
 
 func peek_until(dead_line:float) -> Array[EventData]:
 	var queue: Array[EventData] = []
-	for event in _data:
-		if event.execute_at > dead_line:
-			break
-		queue.append(event)
+	while peek() and peek().execute_at <= dead_line:
+		queue.append(pop())
+	var dup:= _data.duplicate(true)
+	_data = queue.duplicate(true)
+	_data.append_array(dup)
 	return queue
+
+func heapify(arr:Array[EventData]) -> void:
+	_data = arr
+	for i in range((size()>>2)-1,-1,-1):
+		_sift_down(i)
