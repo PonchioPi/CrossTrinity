@@ -9,7 +9,7 @@ signal timeout
 ## 2: one_shot
 ## 3: autostart
 ## 8: process mode -> 0: physics_process, 1: process
-@export_flags("enabled","one_shot","autostart","process_mode") var conds:int =0b0
+var conds:int =0b0
 
 var time_ref:Node
 var time:float = .0
@@ -29,16 +29,16 @@ func set_index(value:int) -> void:
 #region Getters
 
 func is_stopped() -> bool:
-    return (conds & 0b1) ^ 0b1 #!enabled
+    return (conds & 0b1)== 0 #!enabled
 
 func is_oneshot() -> bool:
-    return ((conds & 0b10) >> 1) & 0b1 #oneshot
+    return (conds & 0b10) == 1 #oneshot
 
 func is_autostart() -> bool:
-    return ((conds & 0b100) >> 2) & 0b1 #autostart
+    return (conds & 0b100) == 1 #autostart
 
 func get_process_mode() -> bool:
-    return (conds >> 3) & 0b1 #process mode else physics_process mode
+    return (conds & 0b1000) != 0 #process mode else physics_process mode
 #endregion
 
 #region Methods
