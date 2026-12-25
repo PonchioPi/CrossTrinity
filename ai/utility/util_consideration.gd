@@ -25,9 +25,3 @@ func evaluate_score() -> float:
     var considered_result: float = calculate_raw_score()
     set_score(considered_result * apply_score(considered_result))
     return score
-
-func set_max_consideration(value: int) -> void:
-    max_considered_value = value
-
-func set_consideration(value: int) -> void:
-    considered_value = value
