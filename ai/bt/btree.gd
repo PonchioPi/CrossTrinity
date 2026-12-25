@@ -2,7 +2,7 @@ class_name BTree
 extends Node
 
 signal behavior_tree_changed
-signal tree_enabled*
+signal tree_enabled
 
 @export_node_path("Node", "Node2D") var actor_path:= NodePath():
     set = set_actor
@@ -73,7 +73,7 @@ func _physics_process(delta:float) -> void:
 func tick(_delta:float) -> void:
     if is_enabled:
         blackboard._set_("delta", _delta)
-        blackboard._set_("status, 0b110, cache_key)
+        blackboard._set_("status", 0b110, cache_key)
         var status: int = self.root._tick(actor, blackboard)
         blackboard._set_("status", status, cache_key)
 
