@@ -1,6 +1,8 @@
 extends RefCounted
 class_name EventHeap
 
+signal empty_heap
+
 var _data: Array[EventData]
 
 func is_empty() -> bool:
@@ -29,6 +31,8 @@ func pop() -> EventData:
 	if not _data.is_empty():
 		_data[0] = last
 		_sift_down(0)
+	else:
+		empty_heap.emit()
 	return root
 
 func _sift_up(index: int) -> void:
