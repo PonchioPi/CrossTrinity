@@ -29,13 +29,13 @@ func set_index(value:int) -> void:
 #region Getters
 
 func is_stopped() -> bool:
-    return (conds & 0b1)== 0 #!enabled
+    return (conds & 0b1) == 0 #!enabled
 
 func is_oneshot() -> bool:
-    return (conds & 0b10) == 1 #oneshot
+    return (conds & 0b10) != 0 #oneshot
 
 func is_autostart() -> bool:
-    return (conds & 0b100) == 1 #autostart
+    return (conds & 0b100) != 0 #autostart
 
 func get_process_mode() -> bool:
     return (conds & 0b1000) != 0 #process mode else physics_process mode
