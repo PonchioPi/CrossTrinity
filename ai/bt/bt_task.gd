@@ -1,4 +1,11 @@
 ## Virtual base class for every behavior tree task. 
+## By standard, every task's status is represented as a bitmask:
+## bits 0-1: result status
+##    bit 0: Success status -> 0: FAILURE; 1: SUCCESS
+##    bit 1: Running status -> 0: STANDBY; 1: RUNNING
+##    /!\ Running status overrides Success status if not standby
+##    bit 2:
+
 class_name BTTask
 extends Resource
 
