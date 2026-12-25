@@ -15,7 +15,7 @@ func set_branches(value:Array[BTTask]) -> void:
         push_error("Behavior Tree error: %s must have only one child (Tree %s)"%[cache_key, tree.cache_key])
         return
     if not branches[0] is BTRoot:
-        push_error("Behavior Tree error: %s must have a BTRoot as its child (Tree %s)"%[cache_key, tree.cache_key]
+        push_error("Behavior Tree error: %s must have a BTRoot as its child (Tree %s)"%[cache_key, tree.cache_key])
         return
     branches[0].rank = rank + 1
     branches[0].set_tree(self)
@@ -26,7 +26,7 @@ func get_last_action() -> String:
     return blackboard._get_("last_action", "", cache_key)
 
 func get_last_condition() -> String:
-    return blacboard._get_("last_condition", "", cache_key)
+    return blackboard._get_("last_condition", "", cache_key)
 
 func get_delta() -> float:
     return blackboard._get_("delta")
