@@ -13,7 +13,7 @@ const CONSUMERS: Array[String] = [
 @export var auto_process: bool = true
 
 var current_time: float = .0
-var _heap: EventHeap = EventHeap.new()
+var _heap: EventHeap 
 var _consumers: Array[GDScript]
 var _timer: Timer
 var _sequence_counter: int = 0
@@ -26,6 +26,8 @@ func _enter_tree() -> void:
 	_timer.autostart = auto_process
 	add_child(_timer)
 	_timer.timeout.connect(_on_tick)
+	_heap = = EventHeap.new()
+	_heap.empty_heap.connect(_on_empty_heap)
 	if CONSUMERS:
 		for consumer_script in CONSUMERS:
 			var consumer: GDScript = load(consumer_script)
@@ -53,10 +55,6 @@ func _process_due_events() -> void:
 		#if EventBus:
 		#	EventBus.timeline_event_processed.emit(event)
 		_dispatch_event(event)
-	if _heap.is_empty():
-		timeline_empty.emit()
-		if EventBus:
-			EventBus.timeline_emptied.emit()
 
 func _dispatch_event(event: EventData) -> void:
 	#if EventBus:
@@ -87,9 +85,6 @@ func _on_tick() -> void:
 
 func clear() -> void:
 	_heap.clear()
-	timeline_empty.emit()
-	#if EventBus:
-	#	EventBus.timeline_emptied.emit()
 
 func size() -> int:
 	return _heap.size()
@@ -105,3 +100,8 @@ func peek() -> EventData:
 func peek_ahead(offset:float) -> Array[EventData]:
 	var deadline:= current_time + offset
 	return _heap.peek_until(deadline)
+
+func _on_empty_heap() -> void:
+	timeline_empty.emit()
+	if EventBus:
+		EventBus.timeline_emptied.emit()
