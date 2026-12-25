@@ -1,5 +1,5 @@
-class_name BTUtilEvaluator
-extends BTUtilSelector
+class_name BTUtilSelector
+extends BTUtilEvaluator
 
 enum SelectionMode {
     MAX,
