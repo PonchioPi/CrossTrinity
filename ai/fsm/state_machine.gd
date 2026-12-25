@@ -1,3 +1,5 @@
+class_name StateMachine
+extends Resource
 ## Generic state machine.
 ## Initializes states annd delegates engine methods (_process, physics_process, _unhandled_input)
 ## to the active state.
@@ -106,7 +108,7 @@ func _on_animation_finished(current_animation: StringName) -> void:
 
 func _on_animation_started(current_animation: StringName) -> void:
     if _active:
-        _state._on_animation_started(new_animation)
+        _state._on_animation_started(current_animation)
 
 #endregion
 
