@@ -14,7 +14,7 @@ var score: float:
     get = get_score
 
 func set_enabled(value: bool) -> void:
-    ennabled = value
+    enabled = value
 
 func set_score(value: float) -> void:
     score = value
