@@ -3,8 +3,8 @@
 ## bits 0-1: result status
 ##    bit 0: Success status -> 0: FAILURE; 1: SUCCESS
 ##    bit 1: Running status -> 0: STANDBY; 1: RUNNING
-##    /!\ Running status overrides Success status if not standby
-##    bit 2:
+##    /!\ Running status overrides Success status if not standby: 0b10 = 0b11 = RUNNING
+##    bit 2: Enabled status -> 0: DISABLED; 1: ENABLED
 
 class_name BTTask
 extends Resource
@@ -45,10 +45,10 @@ func set_tree(value: Object) -> void:
 #region Getters
 
 func is_enabled() -> bool:
-    return (status & 0b100) >> 2 == 1
+    return (status & 0b100) != 0
 
 func is_standby() -> bool:
-    return ((status & 0b10) >> 1) ^ 0b1 == 0
+    return (status & 0b10) == 0
 
 func get_branches() -> Array[BTTask]:
     return branches
@@ -66,9 +66,9 @@ func init_tree(tree_node: Object) -> void:
     branches_changed.emit(self.get_instance_id(), branches)
 
 func _reset() -> void:
-    status = (status & 0b101) | 0b10
+    status = (status & 0b100) | 0b10
 
-func _tick(actor:Node, blackboard:Blackboard) -> int:
+func _tick(actor:Node, blackboard:BlackBoard) -> int:
     if is_enabled():
         if is_standby():
             _reset()
