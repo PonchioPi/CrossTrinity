@@ -70,7 +70,7 @@ func peek_until(dead_line:float) -> Array[EventData]:
 	var dup:= _data.duplicate()
 	
 	var queue: Array[EventData] = []
-	while peek() and peek().execute_at <= dead_line:
+	while not is_empty() and peek().execute_at <= dead_line:
 		queue.append(pop())
 
 	_data = dup
