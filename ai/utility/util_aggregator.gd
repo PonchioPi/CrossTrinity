@@ -12,7 +12,8 @@ enum AggregationMode {
 @export var aggregation_mode: AggregationMode = AggregationMode.MIN:
     set = set_aggregation_mode
 
-@export var considerations: Array[UtilityConsideration]
+@export var considerations: Array[UtilityConsideration]:
+    set = set_considerations
 
 func set_aggregation_mode(value: AggregationMode) -> void:
     aggregation_mode = value
