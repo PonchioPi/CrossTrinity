@@ -15,6 +15,10 @@ func set_branches(value:Array[BTTask]) -> void:
         branch.rank = rank + 1
         branch.set_tree(tree)
     branches_changed.emit(self.get_instance_id(), branches)
+    if is_random():
+        if !random_children:
+            random_children = branches.duplicate()
+        random_children.shuffle()
 
 func set_random(value:bool) -> void:
     random = value
@@ -22,3 +26,7 @@ func set_random(value:bool) -> void:
 
 func is_random() -> bool:
     return (status & 0b1000) >> 3 == 1
+
+func reset() -> void:
+    if is_random():
+        random_children.shuffle()
