@@ -27,6 +27,7 @@ func set_random(value:bool) -> void:
 func is_random() -> bool:
     return (status & 0b1000) >> 3 == 1
 
-func reset() -> void:
+func _reset() -> void:
+    super()._reset()
     if is_random():
         random_children.shuffle()
