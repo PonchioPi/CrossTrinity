@@ -28,6 +28,6 @@ func is_random() -> bool:
     return (status & 0b1000) >> 3 == 1
 
 func _reset() -> void:
-    super()._reset()
+    super._reset()
     if is_random():
         random_children.shuffle()
