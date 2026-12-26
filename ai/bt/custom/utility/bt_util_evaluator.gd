@@ -1,7 +1,7 @@
 class_name BTUtilEvaluator
 extends BTTask
 
-var scores: PackedFloat32Array
+var scores: Array[float]
 
 var score:float :
     set = set_score,
