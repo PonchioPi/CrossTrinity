@@ -6,12 +6,13 @@ var last_try:int = 0
 
 func _init() -> void:
     cache_key = "Selector_*#%s"%[self.get_instance_id()]
-
-func tick(actor:Node, blackboard:BlackBoard) -> void:
     if is_random():
         if !random_children:
             random_children = branches.duplicate()
-        random_children.shuffle()
+            random_children.shuffle()
+
+func tick(actor:Node, blackboard:BlackBoard) -> void:
+    if is_random():
         for index in random_children.size():
             if index < last_try:
                 continue
@@ -52,3 +53,7 @@ func tick(actor:Node, blackboard:BlackBoard) -> void:
         return
     status =  (status & (~0b11)) | 0b100
     return
+
+func reset() -> void:
+    if is_random():
+        random_children.shuffle()
