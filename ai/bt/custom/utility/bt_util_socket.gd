@@ -29,9 +29,9 @@ func evaluate_score() -> float:
     gather_scores()
     match aggregation_mode:
         AggregationMode.MIN:
-            set_score(min(scores))
+            set_score(scores.min())
         AggregationMode.MAX:
-            set_score(max(scores))
+            set_score(scores.max())
         AggregationMode.AVERAGE:
             set_score(average(scores))
         AggregationMode.SUM:
