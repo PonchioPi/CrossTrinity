@@ -30,8 +30,6 @@ func _reset() -> void:
     super._reset()
 
 func tick(actor:Node, blackboard:BlackBoard) -> void:
-    if is_random():
-        child_order.shuffle()
     for index in branches.size():
         status = (status & (~0b11)) | child_order[index]._tick(actor, blackboard)
         results[index] = status
