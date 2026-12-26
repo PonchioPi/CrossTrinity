@@ -28,13 +28,13 @@ var tween:Tween
 
 var timer:RefTimer
 
-var blackboard:Blackboard
+var blackboard:BlackBoard
 
 var  cache_key: String
 
 func set_handler(value:Node) -> void:
     handler = value
-    animation = blackboard._get_('animation', null, 'StateMachine@'%[state_machine.get_instance_id()])
+    animation = blackboard._get_('animation', null, 'StateMachine@s'%[state_machine.get_instance_id()])
 
 #region Virtual methods:Called by the state machine upon changing the active state.
 
