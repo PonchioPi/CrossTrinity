@@ -6,7 +6,8 @@ enum SelectionMode {
     ROULETTE
 }
 
-@export var selection_mode: SelectionMode = SelectionMode.MAX
+@export var selection_mode: SelectionMode = SelectionMode.MAX:
+    set = set_selection_mode
 
 var current_branch: BTUtilSocket
 
