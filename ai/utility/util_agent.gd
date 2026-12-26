@@ -18,7 +18,8 @@ enum UtilProcessMode {
 
 @export var selection_mode: SelectionMode = SelectionMode.MAX:
     set = set_selection_mode
-@export var util_process_mode: UtilProcessMode = UtilProcessMode.IDLE
+@export var util_process_mode: UtilProcessMode = UtilProcessMode.IDLE:
+    set = set_util_process_mode
 
 @export var actions: Array[UtilityAction]:
     set = set_actions
