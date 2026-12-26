@@ -4,7 +4,7 @@ extends BTDecorator
 @export_range(0, 100, 1, "or_greater") var count_limit: int
 
 func _init() -> void:
-    cache_key = "Limiter#%s"%[self.get_instance_id()]
+    cache_key = "Repeater#%s"%[self.get_instance_id()]
 
 func tick(actor:Node, blackboard:BlackBoard) -> void:
     var count:int = blackboard._get_("count", 0, cache_key)
