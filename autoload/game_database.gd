@@ -222,7 +222,7 @@ category: String, channel: String) -> int:
 	var score := 0
 	if profile.category == category and profile.channel == channel:
 		score += 100
-	elif profile.cateogry == category:
+	elif profile.category == category:
 		score += 75 if profile.channel else 50
 	elif not profile.category:
 		score += 25 if profile.channel else 10
