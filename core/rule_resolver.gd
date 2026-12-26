@@ -1,5 +1,5 @@
 extends RefCounted
-class_name SystemResolver
+class_name RuleResolver
 
 enum SelectionMode {
 	BEST_ONLY = 0,
