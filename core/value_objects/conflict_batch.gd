@@ -94,7 +94,7 @@ func add_input(payload: Dictionary, now: float) -> bool:
 	inputs.append(payload)
 
 	if profile.trigger_direct_input and \
-	inputs.size() >= profile.trigger_thresold:
+	inputs.size() >= profile.trigger_threshold:
 		var direct_input := _generate_direct_input(payload, now, profile)
 		direct_input["payload_i"] = inputs.size()
 		if EventBus:
