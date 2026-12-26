@@ -16,7 +16,7 @@ func set_consideration(value: int) -> void:
     considered_value = value
 
 func calculate_raw_score() -> float:
-    return float(considered_value)/float(max_considered_value)
+    return float(considered_value)/float(max_considered_value) if not is_zero_approx(max_considered_value) else INF
 
 func apply_score(score: float) -> float:
     return consideration_curve.sample_baked(score)
