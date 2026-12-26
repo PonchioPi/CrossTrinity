@@ -23,11 +23,11 @@ func init_tree(tree_node:Object) -> void:
     super.init_tree(tree_node)
 
 func _reset() -> void:
+    super._reset()
     results.clear()
     results.resize(branches.size())
     if random:
         child_order = branches.duplicate()
-    super._reset()
 
 func tick(actor:Node, blackboard:BlackBoard) -> void:
     for index in branches.size():
