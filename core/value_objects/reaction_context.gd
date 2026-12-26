@@ -142,7 +142,7 @@ func duplicate_context() -> ReactionContext:
 	
 	copy.action_id = action_id
 	copy.rule_group = rule_group
-	copy.seed = seed
+	copy.context_seed = context_seed
 	
 	copy.flags = flags.duplicate()
 	copy.f_values = f_values.duplicate()
