@@ -2,7 +2,7 @@ class_name BTUntilFail
 extends BTDecorator
 
 func _init() -> void:
-    cache_key = "UntilSuccess#%s"%[self.get_instance_id()]
+    cache_key = "UntilFail#%s"%[self.get_instance_id()]
 
 func tick(actor:Node, blackboard:BlackBoard) -> void:
     super.tick(actor, blackboard)
