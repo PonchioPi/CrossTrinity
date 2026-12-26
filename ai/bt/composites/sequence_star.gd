@@ -9,9 +9,6 @@ func _init() -> void:
 
 func tick(actor:Node, blackboard:BlackBoard) -> void:
     if is_random():
-        if !random_children:
-            random_children = branches.duplicate()
-        random_children.shuffle()
         for index in random_children.size():
             if index < last_success:
                 continue
