@@ -44,9 +44,10 @@ func tick(actor:Node, blackboard:BlackBoard) -> void:
         else:
             if not is_selector():
                 return
-    if 0b110 in results or 0b111 in results:
-        status = (status & (~0b11)) | 0b110
-        return
+    for r in results:
+        if (r & 0b10) != 0:
+            status = (status & (~0b11)) | 0b110
+            return
     if not is_selector():
         status = (status & (~0b11)) | 0b101
         return
