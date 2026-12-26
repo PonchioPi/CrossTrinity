@@ -101,7 +101,7 @@ func transition_to() -> void:
     current_action.finish()
     current_action = blackboard._get_("next_action", actions[0], cache_key)
     blackboard._set_("current_action", current_action, cache_key)
-    transitioned.emit(current_action.name)
+    transitioned.emit(current_action.resource_name)
     current_action.act()
 
 func initialize() -> void:
