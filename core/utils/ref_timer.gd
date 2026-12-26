@@ -69,3 +69,6 @@ func _init(ref:Node, process:int= 1, _wait_time:float= -1, oneshot:int= 0, autos
     set("conds", (oneshot<<1)+(autostart<<2)+(process<<3))
     if is_autostart():
         start()
+
+func reset() -> void:
+    time = wait_time
