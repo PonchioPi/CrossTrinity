@@ -21,7 +21,7 @@ func evaluate_actions() -> BTUtilSocket:
     gather_scores()
     match selection_mode:
         SelectionMode.MAX:
-            score = max(scores)
+            score = scores.max()
         SelectionMode.ROULETTE:
             var random_scores := choose_best_scores(scores)
             random_scores.shuffle()
