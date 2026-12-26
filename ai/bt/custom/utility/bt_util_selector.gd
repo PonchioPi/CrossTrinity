@@ -28,7 +28,7 @@ func evaluate_actions() -> BTUtilSocket:
             score = random_scores[randi_range(0, random_scores.size()-1)]
     return branches[scores.find(score)]
 
-func choose_best_scores(array: PackedFloat32Array) -> Array[float]:
+func choose_best_scores(array: Array[float]) -> Array[float]:
     array.sort()
     var limit := array.size() >> 1
     var new_array := Array(array.slice(limit))
