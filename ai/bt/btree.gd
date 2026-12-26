@@ -71,7 +71,7 @@ func _physics_process(delta:float) -> void:
     tick(delta)
 
 func tick(_delta:float) -> void:
-    if is_enabled:
+    if is_enabled():
         blackboard._set_("delta", _delta)
         blackboard._set_("status", 0b110, cache_key)
         var status: int = self.root._tick(actor, blackboard)
