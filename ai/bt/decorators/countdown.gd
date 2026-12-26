@@ -6,7 +6,7 @@ extends BTDecorator
 func _init() -> void:
     cache_key = "Countdown#%s"%[self.get_instance_id()]
 
-func tick(actor:Node, blackboard:Blackboard) -> void:
+func tick(actor:Node, blackboard:BlackBoard) -> void:
     var time_limit:float = blackboard._get_("remaining_time", countdown, cache_key)
     if time_limit > 0.0:
         time_limit -= tree.get_delta()
